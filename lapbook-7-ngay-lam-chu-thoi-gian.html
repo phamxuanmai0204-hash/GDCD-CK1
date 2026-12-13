@@ -1,0 +1,1833 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lapbook Tương Tác: 7 Ngày Làm Chủ Thời Gian - Nhóm 5 Lớp 9/18</title>
+  <!-- Google Fonts Tiếng Việt chuẩn phong cách thủ công học sinh -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800&family=Patrick+Hand&family=Quicksand:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-desk: #e9eef5;
+      --paper-cream: #fffdf7;
+      --wing-left: #e4f3fc;
+      --wing-center: #fdf8eb;
+      --wing-right: #fceef3;
+      --pastel-blue: #cbe7f8;
+      --pastel-blue-dark: #3b82f6;
+      --pastel-yellow: #fef3c7;
+      --pastel-yellow-dark: #d97706;
+      --pastel-pink: #fce7f3;
+      --pastel-pink-dark: #db2777;
+      --pastel-mint: #d1fae5;
+      --pastel-mint-dark: #059669;
+      --pastel-purple: #ede9fe;
+      --pastel-purple-dark: #7c3aed;
+      --text-main: #2d3748;
+      --text-muted: #5a6778;
+      --border-dashed: rgba(74, 85, 104, 0.32);
+      --shadow-paper: 0 4px 10px rgba(30, 41, 59, 0.08), 0 1px 3px rgba(30, 41, 59, 0.06);
+      --shadow-lifted: 0 14px 28px rgba(30, 41, 59, 0.16), 0 6px 10px rgba(30, 41, 59, 0.1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: radial-gradient(circle at top, #f4f7fb 0%, #dce4ef 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      overflow-x: hidden;
+    }
+
+    /* Thanh công cụ nổi góc trên */
+    .top-controls {
+      width: 100%;
+      max-width: 1380px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .brand-tag {
+      background: #ffffff;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: #334155;
+      box-shadow: var(--shadow-paper);
+      border: 1.5px dashed #cbd5e1;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .control-btns {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-pill {
+      border: none;
+      background: #ffffff;
+      color: #1e293b;
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: var(--shadow-paper);
+      border: 1.5px solid #e2e8f0;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-pill:hover {
+      transform: translateY(-2px);
+      background: #f8fafc;
+      box-shadow: var(--shadow-lifted);
+    }
+
+    /* Khung sân khấu 3D chứa Lapbook */
+    .lapbook-stage {
+      position: relative;
+      width: 100%;
+      max-width: 1380px;
+      perspective: 2400px;
+    }
+
+    /* ==================== TRANG BÌA 2 CÁNH GẬP ==================== */
+    .cover-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 50;
+      display: flex;
+      pointer-events: auto;
+      transition: opacity 0.6s ease 0.55s, visibility 0.6s ease 0.55s;
+    }
+
+    .cover-overlay.opened {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .cover-door {
+      width: 50%;
+      height: 100%;
+      background-color: #dbeafe;
+      background-image:
+        radial-gradient(#93c5fd 1.2px, transparent 1.2px),
+        radial-gradient(#fbcfe8 1.2px, #e0f2fe 1.2px);
+      background-size: 32px 32px;
+      background-position: 0 0, 16px 16px;
+      border: 4px solid #ffffff;
+      box-shadow: inset 0 0 40px rgba(59, 130, 246, 0.12), 0 12px 30px rgba(15, 23, 42, 0.2);
+      transition: transform 0.95s cubic-bezier(0.34, 1.2, 0.64, 1);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cover-door::after {
+      content: '';
+      position: absolute;
+      inset: 12px;
+      border: 2.5px dashed rgba(59, 130, 246, 0.45);
+      border-radius: 16px;
+      pointer-events: none;
+    }
+
+    .cover-door.left {
+      transform-origin: left center;
+      border-top-left-radius: 20px;
+      border-bottom-left-radius: 20px;
+      border-right: 2px dashed #94a3b8;
+      align-items: flex-end;
+      padding-right: 20px;
+    }
+
+    .cover-door.right {
+      transform-origin: right center;
+      border-top-right-radius: 20px;
+      border-bottom-right-radius: 20px;
+      border-left: 2px dashed #94a3b8;
+      align-items: flex-start;
+      padding-left: 20px;
+    }
+
+    .cover-overlay.opened .cover-door.left {
+      transform: rotateY(-115deg);
+    }
+
+    .cover-overlay.opened .cover-door.right {
+      transform: rotateY(115deg);
+    }
+
+    /* Huy hiệu trung tâm trên bìa */
+    .cover-badge-wrapper {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 60;
+      text-align: center;
+      transition: transform 0.5s ease, opacity 0.4s ease;
+      width: 90%;
+      max-width: 480px;
+    }
+
+    .cover-overlay.opened .cover-badge-wrapper {
+      transform: translate(-50%, -50%) scale(0.85);
+      opacity: 0;
+    }
+
+    .cover-badge {
+      background: #fffdf7;
+      border: 4px solid #ffffff;
+      outline: 3px dashed #f59e0b;
+      border-radius: 28px;
+      padding: 28px 24px;
+      box-shadow: 0 20px 40px rgba(15, 23, 42, 0.22);
+      position: relative;
+    }
+
+    .cover-sticker-top {
+      display: inline-block;
+      background: #fce7f3;
+      color: #be185d;
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 800;
+      font-size: 0.85rem;
+      padding: 5px 14px;
+      border-radius: 999px;
+      border: 1.5px dashed #f472b6;
+      margin-bottom: 12px;
+      transform: rotate(-2deg);
+    }
+
+    .cover-title {
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 800;
+      font-size: clamp(1.6rem, 3.2vw, 2.35rem);
+      line-height: 1.18;
+      color: #1e3a8a;
+      text-shadow: 2px 2px 0px #bae6fd;
+      margin-bottom: 8px;
+    }
+
+    .cover-subtitle {
+      font-family: 'Patrick Hand', cursive;
+      font-size: 1.25rem;
+      color: #b45309;
+      background: #fef3c7;
+      display: inline-block;
+      padding: 4px 16px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+    }
+
+    .btn-open-lapbook {
+      background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+      color: #ffffff;
+      border: 3px solid #ffffff;
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 800;
+      font-size: 1.05rem;
+      padding: 13px 28px;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.4);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      animation: pulseLock 2s infinite;
+    }
+
+    .btn-open-lapbook:hover {
+      transform: scale(1.06);
+      box-shadow: 0 12px 24px rgba(37, 99, 235, 0.5);
+    }
+
+    @keyframes pulseLock {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.04); }
+    }
+
+    /* ==================== THÂN LAPBOOK 3 CÁNH ==================== */
+    .lapbook-board {
+      background: #ffffff;
+      border-radius: 22px;
+      padding: 12px;
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.14);
+      border: 3px solid #ffffff;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .wings-container {
+      display: grid;
+      grid-template-columns: 1fr 2.05fr 1fr;
+      gap: 10px;
+      align-items: stretch;
+    }
+
+    .wing {
+      border-radius: 16px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      position: relative;
+      box-shadow: inset 0 0 18px rgba(255, 255, 255, 0.7);
+    }
+
+    .wing-left {
+      background: linear-gradient(180deg, #dff1fc 0%, #ebf7fe 100%);
+      border: 2px solid #bae6fd;
+    }
+
+    .wing-center {
+      background: linear-gradient(180deg, #fdf6e3 0%, #fffbeb 100%);
+      border: 2px solid #fde68a;
+      box-shadow: inset 12px 0 18px -12px rgba(148, 163, 184, 0.35),
+                  inset -12px 0 18px -12px rgba(148, 163, 184, 0.35);
+    }
+
+    .wing-right {
+      background: linear-gradient(180deg, #fce7f3 0%, #fdf2f8 100%);
+      border: 2px solid #fbcfe8;
+    }
+
+    /* Tiêu đề Ribbon cắt giấy */
+    .section-ribbon {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 7px 12px;
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 800;
+      font-size: 0.98rem;
+      color: #1e293b;
+      text-align: center;
+      box-shadow: var(--shadow-paper);
+      border: 1.5px dashed var(--border-dashed);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      position: relative;
+    }
+
+    .hint-tag {
+      font-family: 'Patrick Hand', cursive;
+      font-size: 0.92rem;
+      background: #fef08a;
+      color: #854d0e;
+      padding: 2px 10px;
+      border-radius: 999px;
+      display: inline-block;
+      margin: 0 auto;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.06);
+      border: 1px dashed #eab308;
+    }
+
+    /* ==================== TƯƠNG TÁC LẬT (FLAPS / FLIP CARDS) ==================== */
+    .flap-box {
+      background: #fffdf9;
+      border-radius: 14px;
+      border: 2px solid #ffffff;
+      outline: 1.5px dashed #93c5fd;
+      box-shadow: var(--shadow-paper);
+      overflow: hidden;
+      transition: box-shadow 0.25s ease;
+    }
+
+    .flap-header {
+      padding: 10px 12px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: #1e40af;
+      user-select: none;
+      transition: background 0.2s ease;
+    }
+
+    .flap-header:hover {
+      background: #dbeafe;
+    }
+
+    .flap-icon-toggle {
+      font-size: 0.8rem;
+      background: #ffffff;
+      padding: 2px 8px;
+      border-radius: 999px;
+      color: #2563eb;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+      transition: transform 0.35s ease;
+    }
+
+    .flap-box.is-open .flap-icon-toggle {
+      transform: rotate(180deg);
+    }
+
+    .flap-body {
+      max-height: 0;
+      opacity: 0;
+      transform-origin: top center;
+      transform: rotateX(-35deg);
+      transition: max-height 0.45s cubic-bezier(0.25, 0.8, 0.25, 1),
+                  opacity 0.35s ease,
+                  transform 0.45s cubic-bezier(0.25, 0.8, 0.25, 1),
+                  padding 0.35s ease;
+      padding: 0 12px;
+      font-size: 0.84rem;
+      line-height: 1.48;
+    }
+
+    .flap-box.is-open .flap-body {
+      max-height: 550px;
+      opacity: 1;
+      transform: rotateX(0deg);
+      padding: 10px 12px 12px;
+      border-top: 1.5px dashed #cbd5e1;
+    }
+
+    .bullet-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .bullet-list li {
+      position: relative;
+      padding-left: 16px;
+    }
+
+    .bullet-list li::before {
+      content: '✦';
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: #3b82f6;
+      font-size: 0.78rem;
+    }
+
+    /* Lưới 4 ô lật Bí quyết quản lí thời gian */
+    .tips-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .flip-mini {
+      perspective: 900px;
+      height: 126px;
+      cursor: pointer;
+    }
+
+    .flip-mini-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.6s cubic-bezier(0.34, 1.3, 0.64, 1);
+      transform-style: preserve-3d;
+    }
+
+    .flip-mini.flipped .flip-mini-inner {
+      transform: rotateY(180deg);
+    }
+
+    .flip-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      border-radius: 12px;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      box-shadow: var(--shadow-paper);
+      border: 2px solid #ffffff;
+    }
+
+    .flip-front {
+      gap: 4px;
+    }
+
+    .flip-front .emoji-sticker {
+      font-size: 1.55rem;
+      filter: drop-shadow(0 2px 2px rgba(0,0,0,0.1));
+    }
+
+    .flip-front .title {
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 800;
+      font-size: 0.82rem;
+      color: #1e293b;
+    }
+
+    .flip-front .tap-note {
+      font-family: 'Patrick Hand', cursive;
+      font-size: 0.78rem;
+      color: #64748b;
+    }
+
+    .flip-back {
+      transform: rotateY(180deg);
+      background: #ffffff;
+      font-size: 0.74rem;
+      line-height: 1.32;
+      color: #1e293b;
+      overflow-y: auto;
+      justify-content: flex-start;
+      text-align: left;
+      padding: 7px 8px;
+    }
+
+    .bg-pink-pastel { background: #fce7f3; outline: 1.5px dashed #f472b6; }
+    .bg-mint-pastel { background: #d1fae5; outline: 1.5px dashed #34d399; }
+    .bg-blue-pastel { background: #dbeafe; outline: 1.5px dashed #60a5fa; }
+    .bg-yellow-pastel { background: #fef3c7; outline: 1.5px dashed #fbbf24; }
+
+    /* ==================== TÚI PHONG BÌ & THẺ KÉO EISENHOWER ==================== */
+    .pocket-wrapper {
+      position: relative;
+      background: #fffbeb;
+      border-radius: 16px;
+      padding: 10px;
+      border: 2px solid #ffffff;
+      outline: 1.5px dashed #f59e0b;
+      box-shadow: var(--shadow-paper);
+      margin-top: auto;
+    }
+
+    .eisenhower-mini-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin: 8px 0;
+    }
+
+    .e-quad {
+      padding: 6px 7px;
+      border-radius: 9px;
+      font-size: 0.73rem;
+      line-height: 1.25;
+      font-weight: 700;
+      text-align: center;
+      border: 1px solid rgba(255,255,255,0.8);
+    }
+
+    .e-quad span {
+      display: block;
+      font-family: 'Patrick Hand', cursive;
+      font-size: 0.82rem;
+      margin-top: 2px;
+      font-weight: 400;
+    }
+
+    .pull-tab-btn {
+      width: 100%;
+      background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+      color: #ffffff;
+      border: 2px solid #ffffff;
+      border-radius: 10px;
+      padding: 7px 10px;
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+      box-shadow: 0 3px 8px rgba(217, 119, 6, 0.3);
+      transition: transform 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .pull-tab-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    /* Thẻ kéo trồi lên */
+    .pullout-drawer {
+      max-height: 0;
+      overflow: hidden;
+      opacity: 0;
+      transform: translateY(14px);
+      transition: all 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      background: #ffffff;
+      border-radius: 12px;
+      margin-top: 0;
+    }
+
+    .pullout-drawer.pulled {
+      max-height: 620px;
+      opacity: 1;
+      transform: translateY(0);
+      margin-top: 8px;
+      padding: 10px;
+      border: 1.5px dashed #f59e0b;
+      box-shadow: inset 0 2px 6px rgba(0,0,0,0.04);
+    }
+
+    .pullout-drawer h4 {
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.83rem;
+      color: #b45309;
+      margin-bottom: 5px;
+    }
+
+    .pullout-drawer p, .pullout-drawer li {
+      font-size: 0.77rem;
+      line-height: 1.38;
+      margin-bottom: 4px;
+    }
+
+    /* ==================== CÁNH GIỮA: HEADER + 7 NGÀY + TKB + LỊCH TUẦN ==================== */
+    .center-banner {
+      background: linear-gradient(135deg, #ffffff 0%, #eff6ff 100%);
+      border-radius: 16px;
+      padding: 10px 14px;
+      text-align: center;
+      border: 2.5px solid #ffffff;
+      outline: 2px dashed #60a5fa;
+      box-shadow: var(--shadow-paper);
+      position: relative;
+    }
+
+    .center-banner h1 {
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 800;
+      font-size: clamp(1.25rem, 2.2vw, 1.75rem);
+      color: #1e3a8a;
+      letter-spacing: 0.5px;
+    }
+
+    .center-slogan {
+      display: inline-block;
+      margin-top: 4px;
+      background: #fce7f3;
+      color: #be185d;
+      font-family: 'Patrick Hand', cursive;
+      font-size: 1.02rem;
+      padding: 2px 14px;
+      border-radius: 999px;
+      border: 1px dashed #f472b6;
+    }
+
+    /* Thanh 7 thẻ Ngày 1 - Ngày 7 */
+    .challenge-box {
+      background: rgba(255, 255, 255, 0.75);
+      border-radius: 16px;
+      padding: 10px;
+      border: 1.5px dashed #fbbf24;
+    }
+
+    .days-strip {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .day-tab {
+      border-radius: 12px;
+      padding: 8px 4px;
+      text-align: center;
+      cursor: pointer;
+      border: 2px solid #ffffff;
+      box-shadow: var(--shadow-paper);
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      user-select: none;
+    }
+
+    .day-tab:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-lifted);
+    }
+
+    .day-tab.active {
+      transform: translateY(-7px) scale(1.03);
+      outline: 2.5px solid #2563eb;
+      box-shadow: var(--shadow-lifted);
+    }
+
+    .day-tab .day-num {
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 800;
+      font-size: 0.8rem;
+      color: #1e293b;
+    }
+
+    .day-tab .day-ico {
+      font-size: 1.25rem;
+    }
+
+    .day-tab .day-short {
+      font-size: 0.69rem;
+      font-weight: 700;
+      line-height: 1.15;
+      color: #334155;
+    }
+
+    .d1 { background: #dbeafe; }
+    .d2 { background: #d1fae5; }
+    .d3 { background: #fee2e2; }
+    .d4 { background: #e0e7ff; }
+    .d5 { background: #fef3c7; }
+    .d6 { background: #ffedd5; }
+    .d7 { background: #f3e8ff; }
+
+    /* Ngăn chi tiết thẻ Ngày được chọn */
+    .day-detail-card {
+      margin-top: 10px;
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 12px 14px;
+      border: 2px solid #bfdbfe;
+      box-shadow: var(--shadow-paper);
+      animation: popCard 0.3s ease;
+    }
+
+    @keyframes popCard {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .day-detail-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+      border-bottom: 1.5px dashed #e2e8f0;
+      padding-bottom: 5px;
+    }
+
+    .day-detail-title {
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 800;
+      font-size: 0.94rem;
+      color: #1d4ed8;
+    }
+
+    .day-detail-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      font-size: 0.8rem;
+      line-height: 1.38;
+    }
+
+    .detail-pill {
+      background: #f8fafc;
+      padding: 7px 9px;
+      border-radius: 10px;
+      border-left: 3.5px solid #3b82f6;
+    }
+
+    .detail-pill strong {
+      display: block;
+      font-family: 'Quicksand', sans-serif;
+      color: #0f172a;
+      margin-bottom: 2px;
+      font-size: 0.78rem;
+    }
+
+    /* Hàng dưới cánh giữa: Thời gian biểu + Lịch tuần tương tác */
+    .center-bottom-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .panel-card {
+      background: #ffffff;
+      border-radius: 15px;
+      padding: 10px;
+      border: 2px solid #ffffff;
+      outline: 1.5px dashed #93c5fd;
+      box-shadow: var(--shadow-paper);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .activity-5-list {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .act-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 5px 9px;
+      border-radius: 9px;
+      font-size: 0.79rem;
+      font-weight: 700;
+    }
+
+    .act-item span.time-badge {
+      background: rgba(255,255,255,0.85);
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-size: 0.73rem;
+      color: #334155;
+    }
+
+    /* Bảng TKB mẫu lật mở */
+    .tkb-modal-drawer {
+      background: #f8fafc;
+      border-radius: 10px;
+      padding: 8px;
+      border: 1px dashed #94a3b8;
+      font-size: 0.74rem;
+      max-height: 260px;
+      overflow-y: auto;
+    }
+
+    .tkb-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 8px;
+    }
+
+    .tkb-table th, .tkb-table td {
+      border: 1px solid #cbd5e1;
+      padding: 4px 5px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .tkb-table th {
+      background: #dbeafe;
+      font-family: 'Quicksand', sans-serif;
+      color: #1e3a8a;
+    }
+
+    /* Lịch tuần tương tác */
+    .legend-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      justify-content: center;
+      background: #f1f5f9;
+      padding: 5px;
+      border-radius: 8px;
+      font-size: 0.71rem;
+      font-weight: 700;
+      color: #475569;
+    }
+
+    .week-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.78rem;
+    }
+
+    .week-table th {
+      background: #e0f2fe;
+      color: #0369a1;
+      padding: 5px;
+      font-family: 'Quicksand', sans-serif;
+      border-bottom: 1.5px solid #bae6fd;
+    }
+
+    .week-table td {
+      padding: 4px 5px;
+      border-bottom: 1px dashed #e2e8f0;
+      vertical-align: middle;
+    }
+
+    .week-day-label {
+      font-weight: 800;
+      color: #1e3a8a;
+      white-space: nowrap;
+      width: 48px;
+    }
+
+    .week-input {
+      width: 100%;
+      border: none;
+      background: transparent;
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.77rem;
+      color: #1e293b;
+      padding: 3px 4px;
+      border-radius: 5px;
+      transition: background 0.2s;
+    }
+
+    .week-input:focus {
+      outline: none;
+      background: #fef9c3;
+    }
+
+    .week-input.done-strike {
+      text-decoration: line-through;
+      color: #94a3b8;
+    }
+
+    .week-input.cancelled-dim {
+      color: #ef4444;
+      opacity: 0.7;
+    }
+
+    .status-cycle-btn {
+      min-width: 54px;
+      padding: 3px 6px;
+      border-radius: 7px;
+      border: 1.5px solid #cbd5e1;
+      background: #ffffff;
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 800;
+      font-size: 0.72rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .status-cycle-btn[data-state="0"] { color: #64748b; background: #f8fafc; }
+    .status-cycle-btn[data-state="1"] { color: #059669; background: #d1fae5; border-color: #34d399; }
+    .status-cycle-btn[data-state="2"] { color: #d97706; background: #fef3c7; border-color: #fbbf24; }
+    .status-cycle-btn[data-state="3"] { color: #dc2626; background: #fee2e2; border-color: #f87171; }
+
+    .progress-mini-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #334155;
+      margin-top: auto;
+    }
+
+    .progress-bar-bg {
+      flex: 1;
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #34d399, #10b981);
+      transition: width 0.35s ease;
+    }
+
+    /* ==================== CÁNH PHẢI: NHẬT KÍ + TỰ ĐÁNH GIÁ + CAM KẾT ==================== */
+    .right-card {
+      background: #fffdfd;
+      border-radius: 15px;
+      padding: 10px 12px;
+      border: 2px solid #ffffff;
+      outline: 1.5px dashed #f472b6;
+      box-shadow: var(--shadow-paper);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .stars-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      text-align: center;
+    }
+
+    .star-choice {
+      background: #fdf2f8;
+      border: 1.5px solid #fbcfe8;
+      border-radius: 10px;
+      padding: 5px 2px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .star-choice .star-ico {
+      font-size: 1.25rem;
+      color: #cbd5e1;
+      transition: transform 0.2s, color 0.2s;
+    }
+
+    .star-choice.selected {
+      background: #fef3c7;
+      border-color: #f59e0b;
+      transform: translateY(-2px);
+      box-shadow: 0 3px 6px rgba(245, 158, 11, 0.2);
+    }
+
+    .star-choice.selected .star-ico {
+      color: #f59e0b;
+      transform: scale(1.15);
+    }
+
+    .star-choice span {
+      font-size: 0.69rem;
+      font-weight: 700;
+      color: #475569;
+    }
+
+    .journal-q {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #334155;
+      margin-bottom: 3px;
+    }
+
+    .paper-textarea {
+      width: 100%;
+      border: 1.5px dashed #cbd5e1;
+      border-radius: 9px;
+      padding: 6px 8px;
+      font-family: 'Patrick Hand', cursive;
+      font-size: 0.95rem;
+      color: #1e293b;
+      background-image: repeating-linear-gradient(transparent, transparent 21px, #f1f5f9 22px);
+      line-height: 22px;
+      resize: vertical;
+      min-height: 48px;
+    }
+
+    .paper-textarea:focus {
+      outline: none;
+      border-color: #ec4899;
+      background-color: #fff9fb;
+    }
+
+    /* Checklist tự đánh giá */
+    .checklist-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 7px;
+      border-radius: 8px;
+      background: #f8fafc;
+      cursor: pointer;
+      font-size: 0.79rem;
+      font-weight: 600;
+      transition: background 0.15s;
+    }
+
+    .checklist-item:hover {
+      background: #f1f5f9;
+    }
+
+    .checklist-item input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: #db2777;
+      cursor: pointer;
+    }
+
+    /* Khung cam kết */
+    .pledge-box {
+      background: linear-gradient(135deg, #fff1f2 0%, #ffe4e6 100%);
+      border-radius: 15px;
+      padding: 11px;
+      border: 2px solid #ffffff;
+      outline: 1.5px dashed #fb7185;
+      box-shadow: var(--shadow-paper);
+      margin-top: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .pledge-footer-sticker {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 7px 10px;
+      text-align: center;
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 800;
+      font-size: 0.85rem;
+      color: #be123c;
+      border: 1.5px dashed #fda4af;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    /* ==================== THANH HƯỚNG DẪN DƯỚI CÙNG ==================== */
+    .bottom-guide-bar {
+      background: linear-gradient(90deg, #fef3c7 0%, #fde68a 50%, #fef3c7 100%);
+      border-radius: 14px;
+      padding: 9px 16px;
+      border: 2px solid #ffffff;
+      outline: 1.5px dashed #d97706;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      box-shadow: var(--shadow-paper);
+    }
+
+    .guide-title {
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 800;
+      font-size: 0.9rem;
+      color: #92400e;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .guide-steps {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #451a03;
+    }
+
+    .guide-step {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(255, 255, 255, 0.75);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .step-num {
+      background: #2563eb;
+      color: #ffffff;
+      width: 19px;
+      height: 19px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.72rem;
+      font-weight: 800;
+    }
+
+    /* ==================== RESPONSIVE ==================== */
+    @media (max-width: 1120px) {
+      .wings-container {
+        grid-template-columns: 1fr;
+      }
+      .center-bottom-grid {
+        grid-template-columns: 1fr;
+      }
+      .day-detail-grid {
+        grid-template-columns: 1fr;
+      }
+      .days-strip {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    @media (max-width: 540px) {
+      .days-strip {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .tips-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Thanh điều khiển nhanh -->
+  <div class="top-controls">
+    <div class="brand-tag">
+      <span>📘</span>
+      <span>Dự án GDCD Lớp 9 • Nhóm 5 – Lớp 9/18</span>
+    </div>
+    <div class="control-btns">
+      <button class="btn-pill" onclick="resetUserInputs()" title="Xóa dữ liệu đã nhập">🔄 Làm mới ghi chép</button>
+      <button class="btn-pill" onclick="toggleCover(false)">📕 Đóng bìa Lapbook</button>
+    </div>
+  </div>
+
+  <!-- Sân khấu chính của Lapbook -->
+  <div class="lapbook-stage">
+
+    <!-- ==================== BÌA NGOÀI 2 CÁNH ==================== -->
+    <div class="cover-overlay" id="lapbookCover">
+      <div class="cover-door left"></div>
+      <div class="cover-door right"></div>
+      <div class="cover-badge-wrapper">
+        <div class="cover-badge">
+          <div class="cover-sticker-top">✨ SẢN PHẨM HỌC TẬP TƯƠNG TÁC – NHÓM 5 LỚP 9/18 ✨</div>
+          <h2 class="cover-title">7 NGÀY LÀM CHỦ THỜI GIAN</h2>
+          <div class="cover-subtitle">“Biết lập kế hoạch là bước đầu để sử dụng thời gian hiệu quả”</div>
+          <br />
+          <button class="btn-open-lapbook" onclick="toggleCover(true)">
+            <span>🔓</span>
+            <span>Chạm để mở Lapbook</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== NỘI DUNG BÊN TRONG 3 CÁNH ==================== -->
+    <main class="lapbook-board">
+      <div class="wings-container">
+
+        <!-- ==================== CÁNH TRÁI ==================== -->
+        <section class="wing wing-left" aria-label="Cánh trái">
+          <!-- 1. Giá trị của thời gian (Ô mở ra) -->
+          <div class="flap-box is-open" id="flapValue">
+            <div class="flap-header" onclick="toggleFlap('flapValue')">
+              <span>💡 Giá trị của thời gian</span>
+              <span class="flap-icon-toggle">▼</span>
+            </div>
+            <div class="flap-body">
+              <ul class="bullet-list">
+                <li><strong>Thời gian là gì:</strong> Đại lượng đo sự vận động, biến đổi, phát triển (giây, phút, giờ, ngày, tháng, năm...); trôi độc lập với ý muốn con người.</li>
+                <li><strong>Vì sao có giá trị:</strong> Trôi qua không lấy lại được, khó bù bằng tiền/vật chất; phản ánh thái độ sống, trách nhiệm và định hướng tương lai.</li>
+                <li><strong>Lợi ích quản lí tốt:</strong> Giảm căng thẳng, trì hoãn; tăng hiệu suất học tập; có thời gian nghỉ ngơi, giải trí lành mạnh; cân bằng học tập – gia đình – xã hội.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- 2. Bí quyết quản lí thời gian hiệu quả (4 ô lật) -->
+          <div class="section-ribbon">
+            <span>🎯 Bí quyết quản lí thời gian</span>
+          </div>
+          <div class="hint-tag">👆 Chạm từng thẻ để lật xem chi tiết</div>
+
+          <div class="tips-grid">
+            <!-- Ô 1 -->
+            <div class="flip-mini" onclick="this.classList.toggle('flipped')">
+              <div class="flip-mini-inner">
+                <div class="flip-face flip-front bg-pink-pastel">
+                  <div class="emoji-sticker">🎯</div>
+                  <div class="title">Ma trận ưu tiên</div>
+                  <div class="tap-note">Lật xem ↻</div>
+                </div>
+                <div class="flip-face flip-back">
+                  <strong>Ma trận 4 nhóm:</strong><br/>
+                  • <b>Làm ngay:</b> Gấp &amp; Quan trọng.<br/>
+                  • <b>Lên lịch:</b> Quan trọng, chưa gấp.<br/>
+                  • <b>Nhờ giúp:</b> Gấp, không quan trọng.<br/>
+                  • <b>Bỏ qua:</b> Không gấp &amp; không quan trọng.
+                </div>
+              </div>
+            </div>
+
+            <!-- Ô 2 -->
+            <div class="flip-mini" onclick="this.classList.toggle('flipped')">
+              <div class="flip-mini-inner">
+                <div class="flip-face flip-front bg-mint-pastel">
+                  <div class="emoji-sticker">🍅</div>
+                  <div class="title">Pomodoro</div>
+                  <div class="tap-note">Lật xem ↻</div>
+                </div>
+                <div class="flip-face flip-back">
+                  <strong>Chu kì tập trung:</strong><br/>
+                  • Học tập trung cao độ <b>25 phút</b>.<br/>
+                  • Nghỉ ngắn <b>5 phút</b>.<br/>
+                  • Sau 4 chu kì nghỉ dài <b>15–30 phút</b> để giữ sự tỉnh táo.
+                </div>
+              </div>
+            </div>
+
+            <!-- Ô 3 -->
+            <div class="flip-mini" onclick="this.classList.toggle('flipped')">
+              <div class="flip-mini-inner">
+                <div class="flip-face flip-front bg-blue-pastel">
+                  <div class="emoji-sticker">🗓️</div>
+                  <div class="title">Time Blocking</div>
+                  <div class="tap-note">Lật xem ↻</div>
+                </div>
+                <div class="flip-face flip-back">
+                  <strong>Chia khung giờ cố định:</strong><br/>
+                  Chia ngày thành các khối giờ rõ ràng và gắn từng việc cụ thể vào đó thay vì chỉ viết danh sách chung chung.
+                </div>
+              </div>
+            </div>
+
+            <!-- Ô 4 -->
+            <div class="flip-mini" onclick="this.classList.toggle('flipped')">
+              <div class="flip-mini-inner">
+                <div class="flip-face flip-front bg-yellow-pastel">
+                  <div class="emoji-sticker">⚡</div>
+                  <div class="title">Quy tắc 2 phút</div>
+                  <div class="tap-note">Lật xem ↻</div>
+                </div>
+                <div class="flip-face flip-back">
+                  <strong>Xóa bỏ trì hoãn:</strong><br/>
+                  Việc gì làm xong <b>dưới 2 phút</b> thì bắt tay làm ngay lập tức, không trì hoãn hay ghi vào sổ chờ.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. Xác định công việc ưu tiên (Thẻ kéo từ phong bì) -->
+          <div class="pocket-wrapper">
+            <div class="section-ribbon" style="font-size: 0.9rem;">
+              <span>📌 Xác định công việc ưu tiên</span>
+            </div>
+
+            <div class="eisenhower-mini-grid">
+              <div class="e-quad bg-pink-pastel">
+                Quan trọng &amp; Khẩn cấp
+                <span>→ Làm ngay</span>
+              </div>
+              <div class="e-quad bg-mint-pastel">
+                Quan trọng, chưa khẩn cấp
+                <span>→ Lên kế hoạch</span>
+              </div>
+              <div class="e-quad bg-blue-pastel">
+                Không quan trọng, khẩn cấp
+                <span>→ Nhờ hỗ trợ</span>
+              </div>
+              <div class="e-quad bg-yellow-pastel">
+                Không quan trọng &amp; Không gấp
+                <span>→ Hạn chế / Bỏ qua</span>
+              </div>
+            </div>
+
+            <button class="pull-tab-btn" id="btnPullEisenhower" onclick="togglePullout()">
+              <span>⬆️</span>
+              <span>Kéo thẻ xem ví dụ &amp; cách sắp xếp</span>
+            </button>
+
+            <div class="pullout-drawer" id="eisenhowerDrawer">
+              <h4>📂 Ví dụ thực tế 4 nhóm Eisenhower:</h4>
+              <ul class="bullet-list" style="margin-bottom: 8px;">
+                <li><strong>Quan trọng &amp; Khẩn cấp:</strong> Nộp báo cáo sắp hết hạn, xử lý sự cố khẩn, đi khám khi sốt cao.</li>
+                <li><strong>Quan trọng, chưa khẩn cấp:</strong> Học ngoại ngữ/kỹ năng mới, lập kế hoạch dự án, tập thể dục.</li>
+                <li><strong>Không quan trọng, khẩn cấp:</strong> Trả lời email thông thường, đặt lịch họp, nhận cuộc gọi hành chính.</li>
+                <li><strong>Không quan trọng &amp; Không gấp:</strong> Lướt mạng xã hội vô thức, xem TV quá đà, buôn chuyện.</li>
+              </ul>
+              <h4>🔢 4 bước sắp xếp ưu tiên trong ngày:</h4>
+              <p><strong>1. Liệt kê:</strong> Viết toàn bộ việc cần làm đầu ngày.<br/>
+              <strong>2. Phân loại:</strong> Xếp từng việc vào 4 ô ma trận.<br/>
+              <strong>3. Chọn trọng tâm:</strong> Làm dứt điểm ô <em>Quan trọng &amp; Khẩn cấp</em> trước; dùng giờ năng lượng cao cho ô <em>Quan trọng, chưa khẩn cấp</em>.<br/>
+              <strong>4. Giao việc &amp; Cắt bỏ:</strong> Chuyển giao việc hành chính; cắt bỏ việc gây xao nhãng.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== CÁNH GIỮA ==================== -->
+        <section class="wing wing-center" aria-label="Cánh giữa">
+          <!-- Banner Tiêu đề lớn -->
+          <div class="center-banner">
+            <h1>⏰ 7 NGÀY LÀM CHỦ THỜI GIAN 🚀</h1>
+            <div class="center-slogan">Biết lập kế hoạch là bước đầu để sử dụng thời gian hiệu quả</div>
+          </div>
+
+          <!-- Khu vực Thử thách 7 ngày -->
+          <div class="challenge-box">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+              <div class="section-ribbon" style="flex:1;">
+                <span>⭐ Thử thách 7 ngày</span>
+              </div>
+              <div class="hint-tag">👈 Bấm từng ngày để mở nhiệm vụ chi tiết 👉</div>
+            </div>
+
+            <div class="days-strip" id="daysStrip">
+              <div class="day-tab d1 active" onclick="selectDay(0)">
+                <span class="day-num">Ngày 1</span>
+                <span class="day-ico">🔍</span>
+                <span class="day-short">Khảo sát &amp; Nhận diện</span>
+              </div>
+              <div class="day-tab d2" onclick="selectDay(1)">
+                <span class="day-num">Ngày 2</span>
+                <span class="day-ico">📝</span>
+                <span class="day-short">Lập To-do List</span>
+              </div>
+              <div class="day-tab d3" onclick="selectDay(2)">
+                <span class="day-num">Ngày 3</span>
+                <span class="day-ico">🎯</span>
+                <span class="day-short">Ma trận Eisenhower</span>
+              </div>
+              <div class="day-tab d4" onclick="selectDay(3)">
+                <span class="day-num">Ngày 4</span>
+                <span class="day-ico">🍅</span>
+                <span class="day-short">Rèn Pomodoro</span>
+              </div>
+              <div class="day-tab d5" onclick="selectDay(4)">
+                <span class="day-num">Ngày 5</span>
+                <span class="day-ico">⚡</span>
+                <span class="day-short">Quy tắc 2 phút</span>
+              </div>
+              <div class="day-tab d6" onclick="selectDay(5)">
+                <span class="day-num">Ngày 6</span>
+                <span class="day-ico">🔄</span>
+                <span class="day-short">Time Blocking</span>
+              </div>
+              <div class="day-tab d7" onclick="selectDay(6)">
+                <span class="day-num">Ngày 7</span>
+                <span class="day-ico">🏆</span>
+                <span class="day-short">Tổng kết &amp; Đánh giá</span>
+              </div>
+            </div>
+
+            <!-- Thẻ chi tiết nhiệm vụ ngày -->
+            <div class="day-detail-card" id="dayDetailCard">
+              <!-- Nội dung tự động render bằng JS -->
+            </div>
+          </div>
+
+          <!-- Khu vực dưới: Thời gian biểu cá nhân + Lịch tuần tương tác -->
+          <div class="center-bottom-grid">
+            <!-- Cột trái: Thời gian biểu cá nhân -->
+            <div class="panel-card">
+              <div class="section-ribbon" style="font-size: 0.92rem;">
+                <span>🕒 Thời gian biểu cá nhân</span>
+              </div>
+              <div style="text-align:center; font-family:'Patrick Hand', cursive; font-size:0.92rem; color:#475569;">
+                Quỹ 24h: ~8h ngủ • ~9,5h học • ~6,5h sinh hoạt &amp; giải trí
+              </div>
+
+              <div class="activity-5-list">
+                <div class="act-item bg-blue-pastel">
+                  <span>📖 Học tập (Toán, Văn, Anh...)</span>
+                  <span class="time-badge">9 – 10h</span>
+                </div>
+                <div class="act-item bg-mint-pastel">
+                  <span>🛏️ Nghỉ ngơi (Ngủ đêm + trưa 30p)</span>
+                  <span class="time-badge">8,5 – 9h</span>
+                </div>
+                <div class="act-item bg-purple" style="background:#ede9fe;">
+                  <span>🎮 Giải trí (Đọc truyện, nghe nhạc)</span>
+                  <span class="time-badge">45 – 60p</span>
+                </div>
+                <div class="act-item bg-yellow-pastel">
+                  <span>🏃 Vận động (Đi bộ, cầu lông...)</span>
+                  <span class="time-badge">30 – 45p</span>
+                </div>
+                <div class="act-item bg-pink-pastel">
+                  <span>🏠 Việc nhà (Dọn phòng, rửa bát)</span>
+                  <span class="time-badge">30 – 45p</span>
+                </div>
+              </div>
+
+              <button class="btn-pill" style="width:100%; justify-content:center; background:#eff6ff; border-color:#93c5fd;" onclick="toggleTkbModal()">
+                <span id="tkbToggleText">📖 Lật xem mẫu TKB 7 ngày &amp; 4 nguyên tắc</span>
+              </button>
+
+              <!-- Bảng TKB mẫu & 4 nguyên tắc (ẩn/hiện khi lật) -->
+              <div class="tkb-modal-drawer" id="tkbDrawer" style="display:none;">
+                <table class="tkb-table">
+                  <thead>
+                    <tr>
+                      <th>Giờ</th>
+                      <th>Thứ 2 – Thứ 6</th>
+                      <th>Thứ 7</th>
+                      <th>Chủ nhật</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><b>06:30</b></td><td>Vệ sinh, ăn sáng</td><td>Vệ sinh, ăn sáng</td><td>Dậy muộn 30p, ăn sáng</td></tr>
+                    <tr><td><b>07:00</b></td><td>Học trên trường</td><td>Ôn chuyên đề</td><td>Dọn phòng, giặt đồ</td></tr>
+                    <tr><td><b>11:30</b></td><td>Ăn trưa, ngủ 30p</td><td>Ăn trưa &amp; nghỉ</td><td>Ăn trưa &amp; nghỉ</td></tr>
+                    <tr><td><b>13:30</b></td><td>Học chiều / học thêm</td><td>Làm 1 đề thi thử</td><td>Đi chơi / đọc sách</td></tr>
+                    <tr><td><b>17:00</b></td><td>Thể thao + tắm rửa</td><td>Đạp xe / cầu lông</td><td>Tập nhẹ + tắm rửa</td></tr>
+                    <tr><td><b>18:00</b></td><td>Ăn tối &amp; rửa bát</td><td>Ăn tối &amp; việc nhà</td><td>Ăn tối cùng gia đình</td></tr>
+                    <tr><td><b>19:30</b></td><td>Bài tập Toán / Anh</td><td>Xem phim, nghe nhạc</td><td>Ôn bài &amp; soạn vở T2</td></tr>
+                    <tr><td><b>21:00</b></td><td>Nghỉ 15p → Văn/Sử/Địa</td><td>Tự do cá nhân</td><td>Lập lịch tuần (15p)</td></tr>
+                    <tr><td><b>22:15</b></td><td>Giải trí nhẹ, vệ sinh</td><td>Chuẩn bị ngủ</td><td>Đi ngủ sớm</td></tr>
+                    <tr><td><b>23:00</b></td><td>Ngủ sâu 7,5 tiếng</td><td>Ngủ sâu</td><td>Ngủ sâu</td></tr>
+                  </tbody>
+                </table>
+                <div style="background:#fffbeb; padding:6px 8px; border-radius:8px; border:1px dashed #f59e0b;">
+                  <strong>🌟 4 nguyên tắc duy trì thói quen:</strong><br/>
+                  1. <em>Bắt đầu nhỏ:</em> 3 việc/ngày hoặc 2 Pomodoro/tối rồi tăng dần.<br/>
+                  2. <em>Neo thói quen:</em> Gắn việc mới ngay sau bữa tối.<br/>
+                  3. <em>Loại bỏ xao nhãng:</em> Cất điện thoại khỏi bàn học.<br/>
+                  4. <em>Kỉ luật linh hoạt:</em> Không bỏ 2 ngày liên tiếp + tự thưởng cuối tuần.
+                </div>
+              </div>
+            </div>
+
+            <!-- Cột phải: Lịch tuần tương tác -->
+            <div class="panel-card">
+              <div class="section-ribbon" style="font-size: 0.92rem;">
+                <span>📅 Lịch tuần tương tác</span>
+              </div>
+
+              <div class="legend-bar" title="Bấm vào nút trạng thái bên phải mỗi ngày để đổi ký hiệu">
+                <span>[ ] Chưa làm</span> •
+                <span><s>Xong</s> 100%</span> •
+                <span>[==&gt;] Dời</span> •
+                <span>[X] Hủy</span>
+              </div>
+
+              <table class="week-table" id="weekTable">
+                <thead>
+                  <tr>
+                    <th>Ngày</th>
+                    <th>Nhiệm vụ chính (Có thể sửa)</th>
+                    <th style="text-align:center;">Trạng thái</th>
+                  </tr>
+                </thead>
+                <tbody id="weekTableBody">
+                  <!-- Render tự động 7 ngày -->
+                </tbody>
+              </table>
+
+              <div class="progress-mini-wrap">
+                <span>Tiến độ tuần:</span>
+                <div class="progress-bar-bg">
+                  <div class="progress-bar-fill" id="weekProgressFill"></div>
+                </div>
+                <span id="weekProgressText">0/7</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== CÁNH PHẢI ==================== -->
+        <section class="wing wing-right" aria-label="Cánh phải">
+          <!-- 1. Nhật kí theo dõi 7 ngày -->
+          <div class="right-card">
+            <div class="section-ribbon" style="font-size: 0.92rem;">
+              <span>📓 Nhật kí theo dõi 7 ngày</span>
+            </div>
+            <div class="hint-tag" style="background:#fce7f3; color:#9d174d; border-color:#f472b6;">
+              Điền lại sau 7 ngày thử thách nhé!
+            </div>
+
+            <div style="font-size:0.78rem; font-weight:700; text-align:center; color:#334155;">
+              Mức độ hoàn thành kế hoạch:
+            </div>
+            <div class="stars-row" id="starRatingGroup">
+              <div class="star-choice" onclick="selectStar(4)">
+                <div class="star-ico">★</div>
+                <span>Rất tốt</span>
+              </div>
+              <div class="star-choice" onclick="selectStar(3)">
+                <div class="star-ico">★</div>
+                <span>Tốt</span>
+              </div>
+              <div class="star-choice" onclick="selectStar(2)">
+                <div class="star-ico">★</div>
+                <span>Khá</span>
+              </div>
+              <div class="star-choice" onclick="selectStar(1)">
+                <div class="star-ico">★</div>
+                <span>Cần cố gắng</span>
+              </div>
+            </div>
+
+            <div>
+              <div class="journal-q">1. Lúc nào mình tập trung tốt nhất &amp; lúc nào dễ xao nhãng nhất?</div>
+              <textarea class="paper-textarea" id="journalQ1" placeholder="Ghi câu trả lời của em tại đây..."></textarea>
+            </div>
+
+            <div>
+              <div class="journal-q">2. Tuần tới mình sẽ giữ điều gì và thay đổi điều gì để hiệu quả hơn?</div>
+              <textarea class="paper-textarea" id="journalQ2" placeholder="Ghi bài học rút kinh nghiệm..."></textarea>
+            </div>
+          </div>
+
+          <!-- 2. Tự đánh giá (Ô lật checklist tương tác) -->
+          <div class="flap-box is-open" id="flapSelfEval" style="outline-color:#f472b6;">
+            <div class="flap-header" style="background:linear-gradient(135deg, #fdf2f8 0%, #fce7f3 100%); color:#9d174d;" onclick="toggleFlap('flapSelfEval')">
+              <span>⭐ Tự đánh giá sau 7 ngày</span>
+              <span class="flap-icon-toggle" style="color:#db2777;">▼</span>
+            </div>
+            <div class="flap-body">
+              <div style="font-size:0.77rem; font-weight:700; color:#831843; margin-bottom:6px;">
+                Sau 7 ngày thử thách, em đã:
+              </div>
+              <div style="display:flex; flex-direction:column; gap:5px;">
+                <label class="checklist-item">
+                  <input type="checkbox" class="eval-check" />
+                  <span>Sử dụng thời gian hiệu quả hơn</span>
+                </label>
+                <label class="checklist-item">
+                  <input type="checkbox" class="eval-check" />
+                  <span>Hoàn thành mục tiêu đề ra</span>
+                </label>
+                <label class="checklist-item">
+                  <input type="checkbox" class="eval-check" />
+                  <span>Giảm trì hoãn, xao nhãng</span>
+                </label>
+                <label class="checklist-item">
+                  <input type="checkbox" class="eval-check" />
+                  <span>Cảm thấy tự tin hơn</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. Thông điệp & Cam kết -->
+          <div class="pledge-box">
+            <div class="section-ribbon" style="font-size: 0.9rem;">
+              <span>🤝 Thông điệp &amp; Cam kết</span>
+            </div>
+            <div style="font-size:0.8rem; font-weight:800; color:#9f1239;">Em cam kết:</div>
+            <textarea class="paper-textarea" id="pledgeInput" style="min-height:66px;" placeholder="Ví dụ: Em cam kết lập danh sách việc cần làm mỗi tối và cất điện thoại khi vào bàn học..."></textarea>
+
+            <div class="pledge-footer-sticker">
+              <span>🏆</span>
+              <span>Làm chủ thời gian – Kiến tạo tương lai! ❤️</span>
+            </div>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- ==================== THANH HƯỚNG DẪN DƯỚI CÙNG ==================== -->
+      <footer class="bottom-guide-bar">
+        <div class="guide-title">
+          <span>📣</span>
+          <span>HƯỚNG DẪN SỬ DỤNG LAPBOOK:</span>
+        </div>
+        <div class="guide-steps">
+          <div class="guide-step"><span class="step-num">1</span> Mở bìa 3 cánh tương tác</div>
+          <div class="guide-step"><span class="step-num">2</span> Lật các ô &amp; kéo thẻ Eisenhower</div>
+          <div class="guide-step"><span class="step-num">3</span> Chọn từng ngày Thử thách 1 → 7</div>
+          <div class="guide-step"><span class="step-num">4</span> Điền Lịch tuần, Nhật kí &amp; Cam kết</div>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    // Dữ liệu chi tiết Thử thách 7 ngày đồng bộ 100% từ file Word
+    const challengeDaysData = [
+      {
+        title: "Ngày 1: Khảo sát & Nhận diện lãng phí thời gian",
+        goal: "Nhận thức rõ mình đang mất bao nhiêu thời gian mỗi ngày cho điện thoại hoặc sự trì hoãn.",
+        task: "Ghi chép trung thực quỹ thời gian 24h (học, ngủ, lướt mạng, chơi game...) và khoanh đỏ các khung giờ lãng phí.",
+        criteria: "Có bảng thống kê đủ 24 giờ và chỉ ra được ít nhất 2 nguyên nhân gây tốn thời gian vô ích."
+      },
+      {
+        title: "Ngày 2: Lập danh sách việc cần làm (To-do List)",
+        goal: "Kiểm soát được khối lượng bài vở lớp 9, không còn tình trạng quên bài tập về nhà.",
+        task: "Dành 5–10 phút sáng hoặc tối hôm trước viết hết bài tập, việc nhà và đánh số ưu tiên; xong việc nào gạch bỏ việc đó.",
+        criteria: "Hoàn thành danh sách trước khi học và hoàn tất tối thiểu 80% đầu việc đã đề ra."
+      },
+      {
+        title: "Ngày 3: Phân loại công việc theo Ma trận Eisenhower",
+        goal: "Biết chọn việc quan trọng để làm trước, giảm bớt áp lực dồn việc vào phút chót.",
+        task: "Chia nhiệm vụ trong ngày vào 4 ô: làm ngay bài/hạn ngày mai (Ô 1); lên lịch ôn thi cuối kì (Ô 2); giảm lướt web/game (Ô 4).",
+        criteria: "Phân loại đúng ít nhất 5 công việc vào 4 ô và hoàn thành 100% việc ở Ô số 1."
+      },
+      {
+        title: "Ngày 4: Rèn tập trung với phương pháp Pomodoro",
+        goal: "Tăng tốc độ làm bài, hạn chế xao nhãng bởi tin nhắn hay mạng xã hội.",
+        task: "Tắt thông báo điện thoại, đặt hẹn giờ 25 phút tập trung giải bài tập – nghỉ 5 phút vào buổi tối, lặp lại 3–4 lần.",
+        criteria: "Hoàn thành ít nhất 3 chu kì Pomodoro (75 phút tập trung cao độ) mà không chạm vào điện thoại."
+      },
+      {
+        title: "Ngày 5: Xóa bỏ trì hoãn bằng Quy tắc 2 phút",
+        goal: "Bàn học gọn gàng, tâm lí thoải mái và hình thành phản xạ hành động nhanh.",
+        task: "Xử lí ngay lập tức mọi việc vặt tốn dưới 2 phút (dọn bàn học, xếp sách vở, rửa cốc nước, ghi lịch kiểm tra...), không để 'lát nữa'.",
+        criteria: "Xử lí ngay ít nhất 5 việc nhỏ dưới 2 phút phát sinh trong ngày."
+      },
+      {
+        title: "Ngày 6: Cân bằng cuộc sống với Time Blocking",
+        goal: "Biết cách sắp xếp cuối tuần khoa học, vừa ôn thi hiệu quả vừa có thời gian nghỉ ngơi.",
+        task: "Chia ngày cuối tuần thành các khung giờ cố định cho 5 mảng: Học tập, Nghỉ ngơi, Giải trí, Vận động, Việc nhà.",
+        criteria: "Tuân thủ đúng khung giờ đã chia đạt từ 80% trở lên, đảm bảo có đủ cả 5 mảng hoạt động."
+      },
+      {
+        title: "Ngày 7: Tổng kết & Đánh giá hiệu quả",
+        goal: "Làm chủ được quỹ thời gian cá nhân, tạo tâm thế tự tin bước vào kì thi cuối HK1.",
+        task: "Đối chiếu kết quả Ngày 1 và Ngày 7; chọn ra 2 phương pháp hiệu quả nhất cho tuần tới và tự thưởng cho bản thân.",
+        criteria: "Hoàn thành bản tự đánh giá 7 ngày và lập được thời gian biểu mẫu cho tuần mới."
+      }
+    ];
+
+    // Dữ liệu gợi ý Lịch tuần tương tác
+    const defaultWeekTasks = [
+      { day: "Thứ 2", text: "Hoàn thành bài tập trong ngày; dùng Pomodoro ôn Toán/Anh", state: 0 },
+      { day: "Thứ 3", text: "Lập To-do List đầu ngày; áp dụng Quy tắc 2 phút", state: 0 },
+      { day: "Thứ 4", text: "Phân loại việc theo Ma trận ưu tiên; làm dứt điểm việc quan trọng", state: 0 },
+      { day: "Thứ 5", text: "Giữ khung giờ tự học tối; cất điện thoại khỏi bàn học", state: 0 },
+      { day: "Thứ 6", text: "Rà soát & hoàn tất nốt đầu việc cuối tuần", state: 0 },
+      { day: "Thứ 7", text: "Ôn chuyên đề / làm 1 đề thi thử; vận động & giải trí hợp lí", state: 0 },
+      { day: "CN", text: "Dọn phòng, soạn vở T2, lập lịch tuần mới (15p) & nghỉ ngơi", state: 0 }
+    ];
+
+    const stateLabels = ["[ ]", "✓ Xong", "[==>]", "[X]"];
+
+    // 1. Mở / Đóng bìa Lapbook 3D
+    function toggleCover(open) {
+      const cover = document.getElementById("lapbookCover");
+      if (open) {
+        cover.classList.add("opened");
+      } else {
+        cover.classList.remove("opened");
+      }
+    }
+
+    // 2. Mở / Gập các ô lật (Flap boxes)
+    function toggleFlap(id) {
+      document.getElementById(id).classList.toggle("is-open");
+    }
+
+    // 3. Kéo thẻ Eisenhower từ phong bì
+    function togglePullout() {
+      const drawer = document.getElementById("eisenhowerDrawer");
+      const btn = document.getElementById("btnPullEisenhower");
+      const isPulled = drawer.classList.toggle("pulled");
+      btn.innerHTML = isPulled
+        ? "<span>⬇️</span><span>Đẩy thẻ vào lại phong bì</span>"
+        : "<span>⬆️</span><span>Kéo thẻ xem ví dụ &amp; cách sắp xếp</span>";
+    }
+
+    // 4. Chọn ngày trong Thử thách 7 ngày
+    function selectDay(index) {
+      const tabs = document.querySelectorAll(".day-tab");
+      tabs.forEach((tab, i) => {
+        tab.classList.toggle("active", i === index);
+      });
+
+      const data = challengeDaysData[index];
+      const card = document.getElementById("dayDetailCard");
+      card.innerHTML = `
+        <div class="day-detail-header">
+          <div class="day-detail-title">📌 ${data.title}</div>
+          <span style="font-size:0.74rem; background:#dbeafe; color:#1e40af; padding:2px 8px; border-radius:999px; font-weight:700;">
+            Thẻ ${index + 1}/7
+          </span>
+        </div>
+        <div class="day-detail-grid">
+          <div class="detail-pill" style="border-left-color:#10b981;">
+            <strong>🎯 Mục tiêu:</strong>
+            ${data.goal}
+          </div>
+          <div class="detail-pill" style="border-left-color:#3b82f6;">
+            <strong>📋 Nhiệm vụ cụ thể:</strong>
+            ${data.task}
+          </div>
+          <div class="detail-pill" style="border-left-color:#f59e0b;">
+            <strong>✅ Tiêu chí hoàn thành:</strong>
+            ${data.criteria}
+          </div>
+        </div>
+      `;
+    }
+
+    // 5. Lật xem bảng Thời gian biểu mẫu & 4 nguyên tắc
+    function toggleTkbModal() {
+      const drawer = document.getElementById("tkbDrawer");
+      const label = document.getElementById("tkbToggleText");
+      const isHidden = drawer.style.display === "none";
+      drawer.style.display = isHidden ? "block" : "none";
+      label.textContent = isHidden
+        ? "📕 Thu gọn mẫu TKB 7 ngày"
+        : "📖 Lật xem mẫu TKB 7 ngày & 4 nguyên tắc";
+    }
+
+    // 6. Render & Tương tác Lịch tuần
+    let weekData = JSON.parse(JSON.stringify(defaultWeekTasks));
+
+    function renderWeekTable() {
+      const tbody = document.getElementById("weekTableBody");
+      tbody.innerHTML = "";
+      let completedCount = 0;
+
+      weekData.forEach((item, idx) => {
+        if (item.state === 1) completedCount++;
+
+        const tr = document.createElement("tr");
+        let inputClass = "week-input";
+        if (item.state === 1) inputClass += " done-strike";
+        if (item.state === 3) inputClass += " cancelled-dim";
+
+        tr.innerHTML = `
+          <td class="week-day-label">${item.day}</td>
+          <td>
+            <input type="text" class="${inputClass}" value="${item.text.replace(/"/g, '&quot;')}"
+              onchange="updateWeekText(${idx}, this.value)" />
+          </td>
+          <td style="text-align:center;">
+            <button class="status-cycle-btn" data-state="${item.state}" onclick="cycleWeekState(${idx})">
+              ${stateLabels[item.state]}
+            </button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      const pct = Math.round((completedCount / weekData.length) * 100);
+      document.getElementById("weekProgressFill").style.width = pct + "%";
+      document.getElementById("weekProgressText").textContent = `${completedCount}/7 (${pct}%)`;
+    }
+
+    function updateWeekText(idx, val) {
+      weekData[idx].text = val;
+    }
+
+    function cycleWeekState(idx) {
+      weekData[idx].state = (weekData[idx].state + 1) % 4;
+      renderWeekTable();
+    }
+
+    // 7. Đánh giá sao ở Nhật kí theo dõi
+    function selectStar(level) {
+      const choices = document.querySelectorAll(".star-choice");
+      // Thứ tự hiển thị: Rất tốt (4 sao), Tốt (3 sao), Khá (2 sao), Cần cố gắng (1 sao)
+      const levelMap = [4, 3, 2, 1];
+      choices.forEach((el, i) => {
+        el.classList.toggle("selected", levelMap[i] === level);
+      });
+    }
+
+    // 8. Làm mới toàn bộ ghi chép cá nhân
+    function resetUserInputs() {
+      weekData = JSON.parse(JSON.stringify(defaultWeekTasks));
+      renderWeekTable();
+      document.querySelectorAll(".star-choice").forEach(el => el.classList.remove("selected"));
+      document.getElementById("journalQ1").value = "";
+      document.getElementById("journalQ2").value = "";
+      document.getElementById("pledgeInput").value = "";
+      document.querySelectorAll(".eval-check").forEach(cb => cb.checked = false);
+    }
+
+    // Khởi tạo mặc định khi tải trang
+    selectDay(0);
+    renderWeekTable();
+  </script>
+</body>
+</html>
